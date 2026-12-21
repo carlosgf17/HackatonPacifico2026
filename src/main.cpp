@@ -1,10 +1,9 @@
+#include "esp32-hal-gpio.h"
 #include <Arduino.h>
 
 //Sensores ultrasonido
-const int sensorDelanteTrig = 7;
-const int sensorDetrasTrig = 8;
-const int sensorDelanteEcho = 6;
-const int sensorDetrasEcho = 5;
+const int trig = 7;
+const int echo = 6;
 
 //Shield motores
 //Motor izquierdo
@@ -16,14 +15,13 @@ const int velocidadMotor2 = 19; //ENB
 const int direccion1Motor2 = 18; //IN3
 const int direccion2Motor2 = 5; //IN4
 
+// Array para declarar el motor
 const int conexionesMotor[]={23, 22, 21, 19, 18, 5};
 
 void setup() {
   //Sensores ultrasonido
   pinMode(sensorDelanteTrig, OUTPUT);
-  pinMode(sensorDetrasTrig, OUTPUT);
   pinMode(sensorDelanteEcho, INPUT);
-  pinMode(sensorDetrasEcho, OUTPUT);
 
   //Declaración conexiones motor
   for(int i = 0; i <6; i++){
@@ -32,4 +30,13 @@ void setup() {
 }
 
 void loop() {
+
+}
+
+void medirDistancia(){
+  digitalWrite(trig, HIGH);
+  delay(10);
+  digitalWrite(trig, LOW);
+  delay(10);
+
 }
