@@ -16,6 +16,8 @@ const int velocidadMotor2 = 19; //ENB
 const int direccion1Motor2 = 18; //IN3
 const int direccion2Motor2 = 5; //IN4
 
+const int conexionesMotor[]={23, 22, 21, 19, 18, 5};
+
 void setup() {
   //Sensores ultrasonido
   pinMode(sensorDelanteTrig, OUTPUT);
@@ -23,7 +25,10 @@ void setup() {
   pinMode(sensorDelanteEcho, INPUT);
   pinMode(sensorDetrasEcho, OUTPUT);
 
-
+  //Declaración conexiones motor
+  for(int i = 0; i <6; i++){
+    pinMode(conexionesMotor[i], OUTPUT);
+  }
 }
 
 void loop() {
